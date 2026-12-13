@@ -35,7 +35,6 @@
       line-height: 1.5;
     }
 
-    /* Üst Modern Header */
     .app-header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
@@ -94,7 +93,6 @@
       font-size: 0.9rem;
     }
 
-    /* Sekme Navigasyonu */
     .nav-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -117,31 +115,18 @@
       transition: all 0.15s ease;
     }
 
-    .nav-tab:hover {
-      color: var(--text);
-    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-    .nav-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    /* Ana Konteyner */
     .main-wrap {
       max-width: 1440px;
       margin: 24px auto;
       padding: 0 24px 48px;
     }
 
-    .panel-view {
-      display: none;
-    }
+    .panel-view { display: none; }
+    .panel-view.active { display: block; }
 
-    .panel-view.active {
-      display: block;
-    }
-
-    /* KPI Kartları */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -178,7 +163,6 @@
       margin-top: 4px;
     }
 
-    /* Bölüm Kartları */
     .section-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -207,7 +191,7 @@
 
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
 
@@ -238,7 +222,6 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* Butonlar */
     .btn {
       padding: 9px 15px;
       border: none;
@@ -262,10 +245,7 @@
     .btn-danger:hover { background: #fecaca; }
     .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
-    /* Tablolar */
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
@@ -303,7 +283,6 @@
       color: #065f46;
     }
 
-    /* Durum Etiketleri */
     .status-pill {
       display: inline-block;
       padding: 3px 9px;
@@ -315,7 +294,55 @@
     .status-warn { background: var(--warning-soft); color: var(--warning); }
     .status-err { background: var(--danger-soft); color: var(--danger); }
 
-    /* Tek Belge Rapor Görünümü */
+    /* Fotoğraf Galerisi & Kartları */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .photo-meta {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .photo-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
     .report-sheet {
       background: #fff;
       border: 1px solid var(--border);
@@ -363,7 +390,12 @@
       background: #f8fafc;
     }
 
-    /* Aylık Bar Grafik */
+    .report-photos-box {
+      margin-top: 28px;
+      border-top: 2px solid var(--border);
+      padding-top: 20px;
+    }
+
     .chart-box {
       display: flex;
       align-items: flex-end;
@@ -402,30 +434,63 @@
       font-weight: 600;
     }
 
-    /* Yazdırma Ayarları */
+    /* Modallar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 1.1rem; }
+
+    .help-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
     @media print {
-      .no-print, .nav-bar, .app-header .header-controls button {
+      .no-print, .nav-bar, .app-header .header-controls button, .modal-backdrop {
         display: none !important;
       }
-      body {
-        background: #fff;
-      }
-      .main-wrap {
-        margin: 0;
-        padding: 0;
-        max-width: 100%;
-      }
-      .report-sheet {
-        box-shadow: none;
-        border: none;
-        padding: 0;
-      }
-      table {
-        font-size: 0.76rem;
-      }
-      th, td {
-        padding: 4px 6px;
-      }
+      body { background: #fff; }
+      .main-wrap { margin: 0; padding: 0; max-width: 100%; }
+      .report-sheet { box-shadow: none; border: none; padding: 0; }
+      table { font-size: 0.76rem; }
+      th, td { padding: 4px 6px; }
+      .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .photo-card img { height: 150px; }
     }
   </style>
 </head>
@@ -434,7 +499,7 @@
   <header class="app-header">
     <div class="brand">
       <h1>Saha Günlük Faaliyet &amp; Vardiya Raporu</h1>
-      <p>Nakliye, Ekskavatör Motor Saatleri, Rok Delgi Metrajı ve Gün Sonu Birleşik Rapor Paneli</p>
+      <p>Nakliye, Ekskavatör Motor Saatleri, Rok Delgi Metrajı, Saha Fotoğrafları ve Gün Sonu Raporu</p>
     </div>
     <div class="header-controls">
       <div class="date-picker-box">
@@ -448,23 +513,20 @@
   <nav class="nav-bar no-print">
     <button class="nav-tab active" data-view="gunduz">☀️ Gündüz Vardiyası</button>
     <button class="nav-tab" data-view="gece">🌙 Gece Vardiyası</button>
-    <button class="nav-tab" data-view="birlesik">📄 Gün Sonu Tek Belge (Gündüz + Gece + Toplam)</button>
+    <button class="nav-tab" data-view="birlesik">📄 Gün Sonu Tek Belge (Gündüz + Gece + Fotoğraflar)</button>
+    <button class="nav-tab" data-view="arsiv">📸 Fotoğraf Arşivi</button>
     <button class="nav-tab" data-view="aylik">📊 Aylık Genel Rapor &amp; Grafik</button>
   </nav>
 
   <main class="main-wrap">
-    <!-- GÜNDÜZ VARDİYASI -->
     <section id="view-gunduz" class="panel-view active"></section>
-
-    <!-- GECE VARDİYASI -->
     <section id="view-gece" class="panel-view"></section>
 
-    <!-- TEK BELGE GÜN SONU RAPORU -->
     <section id="view-birlesik" class="panel-view">
       <div class="section-card no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
           <strong>Tek Belge Çıktı &amp; Paylaşım Seçenekleri</strong>
-          <div style="font-size:0.84rem; color:var(--muted);">Gündüz ve Gece vardiyalarını ayrı ayrı gösterir, en altta gün sonu genel toplamını verir.</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Gündüz ve Gece vardiyalarını ayrı ayrı gösterir, gün sonu genel toplamını ve sayfa sonunda saha fotoğraflarını sunar.</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-primary" onclick="renderCombinedReport()">🔄 Raporu Yenile</button>
@@ -476,15 +538,78 @@
       <div id="combinedReportContainer" class="report-sheet"></div>
     </section>
 
-    <!-- AYLIK GENEL RAPOR -->
+    <section id="view-arsiv" class="panel-view">
+      <div id="photoArchiveContainer"></div>
+    </section>
+
     <section id="view-aylik" class="panel-view">
       <div id="monthlyReportContainer"></div>
     </section>
   </main>
 
+  <!-- TOPLU KAMYON / SEFER / NET KG YAPIŞTIRMA MODALI -->
+  <div id="bulkModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="bulkModalTitle">Toplu Kamyon, Sefer ve Net Kg Aktarımı</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeBulkModal()">✕ Kapat</button>
+      </div>
+
+      <div class="help-box">
+        <strong>Nasıl çalışır?</strong> Excel'den kopyaladığın satırları doğrudan aşağıya yapıştır. Her satırda sırasıyla
+        <strong>Araç Kodu</strong>, <strong>Sefer Sayısı</strong> ve <strong>Net Kg/Ton</strong> olmalıdır (sekme, noktalı virgül, virgül veya boşlukla ayrılabilir).
+        Sistem her kamyon koduna kendi satırındaki sefer ve net değeri otomatik eşleştirir.<br />
+        <em>Örnek satırlar:</em><br />
+        <code>16 &nbsp; 16 &nbsp; 739.2</code><br />
+        <code>47 &nbsp; 14 &nbsp; 645.5</code>
+      </div>
+
+      <div class="meta-grid" style="margin-bottom:12px;">
+        <div class="input-group">
+          <label>Varsayılan Kotu (İsteğe bağlı)</label>
+          <input type="text" id="bulkDefaultKotu" placeholder="Örn: 1182" />
+        </div>
+        <div class="input-group">
+          <label>Varsayılan Makina (İsteğe bağlı)</label>
+          <input type="text" id="bulkDefaultMachine" placeholder="Örn: 690-7" />
+        </div>
+        <div class="input-group">
+          <label>Mevcut Kayıtlarla Ne Yapılsın?</label>
+          <select id="bulkMode">
+            <option value="append">Mevcut satırların altına ekle</option>
+            <option value="replace">Mevcut nakliye satırlarını silip bunlarla değiştir</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-bottom:14px;">
+        <label>Yapıştırılacak Satırlar (Araç Kodu | Sefer Sayısı | Net Kg)</label>
+        <textarea id="bulkTextarea" rows="10" placeholder="16&#9;16&#9;739.2&#10;47&#9;14&#9;645.5&#10;42&#9;16&#9;736"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline" onclick="closeBulkModal()">İptal</button>
+        <button class="btn btn-primary" onclick="applyBulkHaulage()">✓ Otomatik Eşleştir ve Tabloya Aktar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÜYÜK FOTOĞRAF ÖNİZLEME MODALI -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="closeLightbox()">
+    <div class="modal-box" style="max-width:900px; text-align:center;" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="lightboxCaption">Saha Fotoğrafı</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeLightbox()">✕ Kapat</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Saha Fotoğrafı" style="max-width:100%; max-height:72vh; border-radius:8px;" />
+    </div>
+  </div>
+
   <script>
     const DB_KEY = "maden_vardiya_paneli_v2";
     const dateInput = document.getElementById("activeDate");
+    let currentBulkShiftKey = "gunduz";
+    let currentBulkShiftTitle = "☀️ Gündüz Vardiyası";
 
     function getTodayISO() {
       const d = new Date();
@@ -502,7 +627,11 @@
     }
 
     function writeDB(db) {
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+      } catch (err) {
+        alert("Tarayıcı depolama alanı doldu! Eski gereksiz fotoğraflardan birkaçını silerek yer açabilirsiniz.");
+      }
     }
 
     function createEmptyShift() {
@@ -511,7 +640,8 @@
         shiftNotes: "",
         haulage: [],
         machines: [],
-        drills: []
+        drills: [],
+        photos: []
       };
     }
 
@@ -524,6 +654,8 @@
         };
         writeDB(db);
       }
+      if (!db[dateStr].gunduz.photos) db[dateStr].gunduz.photos = [];
+      if (!db[dateStr].gece.photos) db[dateStr].gece.photos = [];
       return db[dateStr];
     }
 
@@ -561,6 +693,148 @@
       const upper = t.toUpperCase();
       if (upper.includes("ARIZA")) return `<span class="status-pill status-err">${esc(t)}</span>`;
       return `<span class="status-pill status-warn">${esc(t)}</span>`;
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = caption || "Saha Fotoğrafı";
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    // Görseli localStorage dostu boyuta sıkıştır (max 1000px genişlik, JPEG %75)
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1000;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(shiftKey, title) {
+      const fileInput = document.getElementById(`photoFiles_${shiftKey}`);
+      const exInput = document.getElementById(`photoEx_${shiftKey}`);
+      const regionInput = document.getElementById(`photoRegion_${shiftKey}`);
+
+      const files = Array.from(fileInput.files || []);
+      if (files.length === 0) {
+        alert("Lütfen yüklemek için en az bir fotoğraf seçin.");
+        return;
+      }
+
+      const exCode = (exInput.value || "").trim();
+      const regionNote = (regionInput.value || "").trim();
+      const cur = getDayRecord(dateInput.value)[shiftKey];
+      if (!cur.photos) cur.photos = [];
+
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file);
+          cur.photos.push({
+            id: Date.now() + Math.random(),
+            dataUrl,
+            excavator: exCode || "Genel Saha",
+            region: regionNote || file.name,
+            uploadedAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+          });
+        } catch {
+          alert(`${file.name} yüklenirken hata oluştu.`);
+        }
+      }
+
+      saveShiftRecord(dateInput.value, shiftKey, cur);
+      renderShiftEditor(shiftKey, title);
+    }
+
+    function openBulkModal(shiftKey, title) {
+      currentBulkShiftKey = shiftKey;
+      currentBulkShiftTitle = title;
+      document.getElementById("bulkModalTitle").textContent = `${title} — Toplu Kamyon / Sefer / Net Kg Aktarımı`;
+      document.getElementById("bulkTextarea").value = "";
+      document.getElementById("bulkModal").classList.add("open");
+      document.getElementById("bulkTextarea").focus();
+    }
+
+    function closeBulkModal() {
+      document.getElementById("bulkModal").classList.remove("open");
+    }
+
+    function parseNumTR(val) {
+      if (val === undefined || val === null) return "";
+      const cleaned = String(val).trim().replace(/\s+/g, "").replace(",", ".");
+      if (cleaned === "") return "";
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? "" : num;
+    }
+
+    function applyBulkHaulage() {
+      const raw = document.getElementById("bulkTextarea").value || "";
+      const defKotu = document.getElementById("bulkDefaultKotu").value.trim();
+      const defMachine = document.getElementById("bulkDefaultMachine").value.trim();
+      const mode = document.getElementById("bulkMode").value;
+
+      const lines = raw
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l.length > 0);
+
+      if (lines.length === 0) {
+        alert("Lütfen önce en az bir satır kamyon verisi yapıştırın.");
+        return;
+      }
+
+      const parsedRows = lines.map(line => {
+        let parts = line.split(/\t|;|\s{2,}/).map(p => p.trim()).filter(Boolean);
+        if (parts.length === 1) {
+          parts = line.split(/[\s,]+/).map(p => p.trim()).filter(Boolean);
+        }
+
+        const truckCode = parts[0] || "";
+        const trips = parts[1] !== undefined ? parseNumTR(parts[1]) : 0;
+        const tonnage = parts[2] !== undefined ? parseNumTR(parts[2]) : 0;
+
+        return {
+          kotu: defKotu,
+          machine: defMachine,
+          truckCode,
+          trips: trips === "" ? 0 : trips,
+          tonnage: tonnage === "" ? 0 : tonnage
+        };
+      });
+
+      const cur = getDayRecord(dateInput.value)[currentBulkShiftKey];
+      if (mode === "replace") {
+        cur.haulage = parsedRows;
+      } else {
+        cur.haulage = [...(cur.haulage || []), ...parsedRows];
+      }
+
+      saveShiftRecord(dateInput.value, currentBulkShiftKey, cur);
+      closeBulkModal();
+      renderShiftEditor(currentBulkShiftKey, currentBulkShiftTitle);
     }
 
     function calcShiftStats(shift) {
@@ -601,7 +875,8 @@
         machineFuel: +machineFuel.toFixed(2),
         drillMeters: +drillMeters.toFixed(2),
         drillHours: +drillHours.toFixed(2),
-        drillFuel: +drillFuel.toFixed(2)
+        drillFuel: +drillFuel.toFixed(2),
+        photoCount: (shift.photos || []).length
       };
     }
 
@@ -629,13 +904,12 @@
             <div class="kpi-sub">Rok Çalışma: ${fmtNum(stats.drillHours)} sa</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Toplam Akaryakıt</div>
-            <div class="kpi-val">${fmtNum(stats.machineFuel + stats.drillFuel)} Lt</div>
-            <div class="kpi-sub">Makine + Rok tüketimi</div>
+            <div class="kpi-label">Saha Fotoğrafı &amp; Yakıt</div>
+            <div class="kpi-val">${stats.photoCount} Fotoğraf</div>
+            <div class="kpi-sub">Toplam Yakıt: ${fmtNum(stats.machineFuel + stats.drillFuel)} Lt</div>
           </div>
         </div>
 
-        <!-- Vardiya Amiri & Duruş/Arıza Özeti -->
         <div class="section-card">
           <div class="section-head">
             <h2>${title} — Vardiya Bilgileri &amp; Duruş / Arıza Notu</h2>
@@ -652,11 +926,13 @@
           </div>
         </div>
 
-        <!-- 1. BÖLÜM: NAKLİYE & YÜKLEME TABLOSU -->
         <div class="section-card">
           <div class="section-head">
             <h3>1. Kotu / Makina / Araç Kodu &amp; Tur-Tonaj Çizelgesi</h3>
-            <button class="btn btn-primary btn-sm" id="addHaul_${shiftKey}">+ Kamyon / Sefer Satırı Ekle</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-dark btn-sm" id="bulkHaul_${shiftKey}">📋 Toplu Yapıştır (Kod / Sefer / Net)</button>
+              <button class="btn btn-primary btn-sm" id="addHaul_${shiftKey}">+ Tek Satır Ekle</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -675,7 +951,6 @@
           </div>
         </div>
 
-        <!-- 2. BÖLÜM: EKSKAVATÖR & İŞ MAKİNELERİ -->
         <div class="section-card">
           <div class="section-head">
             <h3>2. Ekskavatör ve İş Makineleri Motor Saati &amp; Duruş/Arıza Durumu</h3>
@@ -701,7 +976,6 @@
           </div>
         </div>
 
-        <!-- 3. BÖLÜM: ROK DELİCİLER -->
         <div class="section-card">
           <div class="section-head">
             <h3>3. Rok (Delici) Metraj ve Motor Saati Çizelgesi</h3>
@@ -727,9 +1001,34 @@
             </table>
           </div>
         </div>
+
+        <!-- 4. BÖLÜM: EKSKAVATÖR ÇALIŞMA BÖLGESİ FOTOĞRAFLARI -->
+        <div class="section-card">
+          <div class="section-head">
+            <h3>4. Ekskavatör Çalışma Bölgesi Fotoğrafları (Gün Sonu Belgeye &amp; Arşive Eklenir)</h3>
+          </div>
+          <div class="meta-grid" style="align-items:end;">
+            <div class="input-group">
+              <label>Ekskavatör Kodu</label>
+              <input type="text" id="photoEx_${shiftKey}" placeholder="Örn: 690-7 veya 890-2" />
+            </div>
+            <div class="input-group">
+              <label>Çalışılan Bölge / Kotu / Açıklama</label>
+              <input type="text" id="photoRegion_${shiftKey}" placeholder="Örn: 1182 Kotu Cevher Aynası" />
+            </div>
+            <div class="input-group">
+              <label>Fotoğraf Seç (Çoklu seçim yapılabilir)</label>
+              <input type="file" id="photoFiles_${shiftKey}" accept="image/*" multiple />
+            </div>
+            <div>
+              <button class="btn btn-primary" id="uploadPhotoBtn_${shiftKey}">📸 Fotoğrafları Yükle</button>
+            </div>
+          </div>
+
+          <div id="photoList_${shiftKey}" class="photo-grid"></div>
+        </div>
       `;
 
-      // Üst bilgi dinleyicileri
       document.getElementById(`sup_${shiftKey}`).addEventListener("input", e => {
         const cur = getDayRecord(dateInput.value)[shiftKey];
         cur.supervisor = e.target.value;
@@ -742,10 +1041,45 @@
         saveShiftRecord(dateInput.value, shiftKey, cur);
       });
 
+      document.getElementById(`bulkHaul_${shiftKey}`).onclick = () => openBulkModal(shiftKey, title);
+      document.getElementById(`uploadPhotoBtn_${shiftKey}`).onclick = () => handlePhotoUpload(shiftKey, title);
+
+      // Fotoğraf kartları
+      const photoListEl = document.getElementById(`photoList_${shiftKey}`);
+      if (!shift.photos || shift.photos.length === 0) {
+        photoListEl.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.86rem; padding-top:6px;">Bu vardiya için henüz saha fotoğrafı yüklenmedi.</div>`;
+      } else {
+        shift.photos.forEach((ph, idx) => {
+          const card = document.createElement("div");
+          card.className = "photo-card";
+          card.innerHTML = `
+            <img src="${ph.dataUrl}" alt="${esc(ph.region)}" onclick="openLightbox('${ph.dataUrl}', '${esc(ph.excavator)} - ${esc(ph.region)}')" />
+            <div class="photo-meta">
+              <div>
+                <span class="photo-tag">${esc(ph.excavator)}</span>
+                <div style="margin-top:4px; font-weight:600;">${esc(ph.region)}</div>
+                <div style="font-size:0.74rem; color:var(--muted);">Saat: ${esc(ph.uploadedAt || "-")}</div>
+              </div>
+              <button class="btn btn-danger btn-sm" style="margin-top:6px; align-self:flex-start;" data-del-ph="${idx}">Fotoğrafı Sil</button>
+            </div>
+          `;
+          photoListEl.appendChild(card);
+        });
+      }
+
+      container.querySelectorAll("[data-del-ph]").forEach(btn => {
+        btn.onclick = () => {
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          cur.photos.splice(Number(btn.dataset.delPh), 1);
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        };
+      });
+
       // Nakliye satırları
       const haulBody = document.getElementById(`haulBody_${shiftKey}`);
       if (shift.haulage.length === 0) {
-        haulBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:14px;">Henüz nakliye kaydı yok. Sağ üstten "+ Kamyon / Sefer Satırı Ekle" butonuna basın.</td></tr>`;
+        haulBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:14px;">Henüz nakliye kaydı yok. "📋 Toplu Yapıştır" veya "+ Tek Satır Ekle" butonunu kullanabilirsiniz.</td></tr>`;
       } else {
         shift.haulage.forEach((row, idx) => {
           const tr = document.createElement("tr");
@@ -841,7 +1175,6 @@
         drillBody.appendChild(totTr);
       }
 
-      // Ekleme butonları
       document.getElementById(`addHaul_${shiftKey}`).onclick = () => {
         const cur = getDayRecord(dateInput.value)[shiftKey];
         const last = cur.haulage[cur.haulage.length - 1];
@@ -870,7 +1203,6 @@
         renderShiftEditor(shiftKey, title);
       };
 
-      // Input değişiklikleri
       container.querySelectorAll("[data-h]").forEach(inp => {
         inp.addEventListener("change", () => {
           const cur = getDayRecord(dateInput.value)[shiftKey];
@@ -898,7 +1230,6 @@
         });
       });
 
-      // Silme butonları
       container.querySelectorAll("[data-del-h]").forEach(btn => {
         btn.onclick = () => {
           const cur = getDayRecord(dateInput.value)[shiftKey];
@@ -1086,7 +1417,6 @@
       const totDrillMeters = +(gSt.drillMeters + nSt.drillMeters).toFixed(2);
       const totFuel = +(gSt.machineFuel + nSt.machineFuel + gSt.drillFuel + nSt.drillFuel).toFixed(2);
 
-      // Makine bazlı günlük toplam çalışma ve tonaj birleştirme
       const machineMap = {};
       [day.gunduz.machines || [], day.gece.machines || []].forEach((list, sIdx) => {
         list.forEach(m => {
@@ -1120,6 +1450,34 @@
           `).join("")
         : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Birleştirilecek makine verisi bulunamadı.</td></tr>`;
 
+      // Gün sonu sayfa altı saha fotoğrafları (Gündüz + Gece birleşik)
+      const allDayPhotos = [
+        ...(day.gunduz.photos || []).map(p => ({ ...p, shiftName: "Gündüz Vardiyası" })),
+        ...(day.gece.photos || []).map(p => ({ ...p, shiftName: "Gece Vardiyası" }))
+      ];
+
+      const reportPhotosHtml = allDayPhotos.length
+        ? `
+          <div class="report-photos-box">
+            <h3 style="margin:0 0 6px; font-size:1.1rem;">📸 EKSKAVATÖR ÇALIŞMA BÖLGELERİ SAHA FOTOĞRAFLARI (${allDayPhotos.length} Adet)</h3>
+            <div style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Gün içinde gündüz ve gece vardiyalarında yüklenen çalışma alanı görüntüleri</div>
+            <div class="photo-grid">
+              ${allDayPhotos.map(ph => `
+                <div class="photo-card">
+                  <img src="${ph.dataUrl}" alt="${esc(ph.region)}" onclick="openLightbox('${ph.dataUrl}', '${esc(ph.shiftName)} | ${esc(ph.excavator)} - ${esc(ph.region)}')" />
+                  <div class="photo-meta">
+                    <div>
+                      <span class="photo-tag">${esc(ph.excavator)} (${esc(ph.shiftName)})</span>
+                      <div style="margin-top:4px; font-weight:600;">${esc(ph.region)}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
       document.getElementById("combinedReportContainer").innerHTML = `
         <div class="report-banner">
           <div>
@@ -1132,13 +1490,9 @@
           </div>
         </div>
 
-        <!-- 1. GÜNDÜZ VARDİYASI -->
         ${buildShiftReportSection("☀️ GÜNDÜZ VARDİYASI", false, day.gunduz)}
-
-        <!-- 2. GECE VARDİYASI -->
         ${buildShiftReportSection("🌙 GECE VARDİYASI", true, day.gece)}
 
-        <!-- 3. GÜN SONU TEK BELGE GENEL TOPLAM -->
         <div class="grand-total-box">
           <h3 style="margin:0 0 12px; font-size:1.12rem;">📌 GÜN SONU GENEL TOPLAM ÖZETİ (24 SAAT)</h3>
           <div class="kpi-grid" style="margin-bottom:16px;">
@@ -1180,12 +1534,68 @@
             <tbody>${mergedMachineRows}</tbody>
           </table>
         </div>
+
+        ${reportPhotosHtml}
+      `;
+    }
+
+    function renderPhotoArchive() {
+      const db = readDB();
+      const dates = Object.keys(db).sort().reverse();
+      const archiveItems = [];
+
+      dates.forEach(dt => {
+        const day = db[dt];
+        ["gunduz", "gece"].forEach(sKey => {
+          const sLabel = sKey === "gunduz" ? "☀️ Gündüz" : "🌙 Gece";
+          ((day[sKey] && day[sKey].photos) || []).forEach(ph => {
+            archiveItems.push({ ...ph, date: dt, shiftLabel: sLabel });
+          });
+        });
+      });
+
+      const container = document.getElementById("photoArchiveContainer");
+      if (archiveItems.length === 0) {
+        container.innerHTML = `
+          <div class="section-card">
+            <div class="section-head">
+              <h2>📸 Ekskavatör Çalışma Bölgeleri Fotoğraf Arşivi</h2>
+            </div>
+            <p style="color:var(--muted);">Henüz arşivlenmiş saha fotoğrafı bulunmuyor. Gündüz veya Gece vardiyası sekmesindeki <strong>4. Ekskavatör Çalışma Bölgesi Fotoğrafları</strong> alanından fotoğraf yüklediğinizde burada tarih sırasıyla toplanacaktır.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>📸 Ekskavatör Çalışma Bölgeleri Fotoğraf Arşivi</h2>
+              <div style="font-size:0.84rem; color:var(--muted);">Toplam ${archiveItems.length} saha fotoğrafı arşivlendi (Büyütmek için fotoğrafa tıklayın)</div>
+            </div>
+          </div>
+          <div class="photo-grid">
+            ${archiveItems.map(ph => `
+              <div class="photo-card">
+                <img src="${ph.dataUrl}" alt="${esc(ph.region)}" onclick="openLightbox('${ph.dataUrl}', '${esc(ph.date)} | ${esc(ph.shiftLabel)} | ${esc(ph.excavator)} - ${esc(ph.region)}')" />
+                <div class="photo-meta">
+                  <div>
+                    <div style="font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:4px;">📅 ${esc(ph.date)} • ${esc(ph.shiftLabel)}</div>
+                    <span class="photo-tag">${esc(ph.excavator)}</span>
+                    <div style="margin-top:4px; font-weight:600;">${esc(ph.region)}</div>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
       `;
     }
 
     function renderMonthlyReport() {
       const db = readDB();
-      const currentMonth = dateInput.value.slice(0, 7); // YYYY-MM
+      const currentMonth = dateInput.value.slice(0, 7);
       const dates = Object.keys(db).filter(k => k.startsWith(currentMonth)).sort();
 
       let monthTonnage = 0;
@@ -1366,7 +1776,7 @@
 
     function clearCurrentDay() {
       const d = dateInput.value;
-      if (!confirm(`${d} tarihine ait tüm Gündüz ve Gece kayıtları silinsin mi?`)) return;
+      if (!confirm(`${d} tarihine ait tüm Gündüz ve Gece kayıtları (fotoğraflar dahil) silinsin mi?`)) return;
       const db = readDB();
       delete db[d];
       writeDB(db);
@@ -1377,10 +1787,10 @@
       renderShiftEditor("gunduz", "☀️ Gündüz Vardiyası");
       renderShiftEditor("gece", "🌙 Gece Vardiyası");
       renderCombinedReport();
+      renderPhotoArchive();
       renderMonthlyReport();
     }
 
-    // Sekme geçişleri
     document.querySelectorAll(".nav-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
@@ -1389,6 +1799,7 @@
         const target = tab.dataset.view;
         document.getElementById(`view-${target}`).classList.add("active");
         if (target === "birlesik") renderCombinedReport();
+        if (target === "arsiv") renderPhotoArchive();
         if (target === "aylik") renderMonthlyReport();
       });
     });
