@@ -9,7 +9,8 @@
       --bg: #0f172a;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
       --primary: #2563eb;
@@ -95,7 +96,7 @@
 
     .nav-bar {
       background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
       padding: 0 28px;
       display: flex;
       gap: 8px;
@@ -136,7 +137,7 @@
 
     .kpi-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
@@ -165,7 +166,7 @@
 
     .section-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius);
       padding: 22px;
       margin-bottom: 22px;
@@ -180,13 +181,100 @@
       gap: 12px;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .section-head h2, .section-head h3 {
       margin: 0;
       font-size: 1.08rem;
       font-weight: 700;
+    }
+
+    /* Kot Grubu & Makina Kartları (Sade Görünüm) */
+    .kot-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .kot-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .kot-title-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kot-title-input label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .kot-title-input input {
+      width: 130px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .machine-block {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .machine-block:last-child { margin-bottom: 0; }
+
+    .machine-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .machine-name-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .machine-name-box input {
+      max-width: 220px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .mini-summary {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .meta-grid {
@@ -209,24 +297,18 @@
 
     .input-group input, .input-group textarea, .input-group select {
       padding: 9px 12px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: 8px;
       font-size: 0.92rem;
       font-family: inherit;
       background: #fff;
     }
 
-    .input-group input:focus, .input-group textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
     .btn {
-      padding: 9px 15px;
+      padding: 8px 14px;
       border: none;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -243,14 +325,14 @@
     .btn-outline:hover { background: var(--surface-alt); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-danger:hover { background: #fecaca; }
-    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     th {
@@ -258,23 +340,23 @@
       color: #334155;
       font-weight: 700;
       text-align: left;
-      padding: 10px 10px;
+      padding: 8px 10px;
       border: 1px solid var(--border);
       white-space: nowrap;
     }
 
     td {
-      padding: 7px 8px;
+      padding: 6px 8px;
       border: 1px solid var(--border);
       vertical-align: middle;
     }
 
     td input, td select {
       width: 100%;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     tr.total-row td {
@@ -283,18 +365,24 @@
       color: #065f46;
     }
 
+    .merged-cell {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: center !important;
+      vertical-align: middle !important;
+    }
+
     .status-pill {
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
     .status-ok { background: var(--success-soft); color: var(--success); }
     .status-warn { background: var(--warning-soft); color: var(--warning); }
     .status-err { background: var(--danger-soft); color: var(--danger); }
 
-    /* Fotoğraf Galerisi & Kartları */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -303,14 +391,13 @@
     }
 
     .photo-card {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: 10px;
       overflow: hidden;
       background: #fff;
       display: flex;
       flex-direction: column;
       break-inside: avoid;
-      page-break-inside: avoid;
     }
 
     .photo-card img {
@@ -345,7 +432,7 @@
 
     .report-sheet {
       background: #fff;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius);
       padding: 28px;
       box-shadow: var(--shadow);
@@ -392,7 +479,7 @@
 
     .report-photos-box {
       margin-top: 28px;
-      border-top: 2px solid var(--border);
+      border-top: 2px solid var(--border-light);
       padding-top: 20px;
     }
 
@@ -402,7 +489,7 @@
       gap: 8px;
       height: 200px;
       padding: 20px 12px 8px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       border-radius: 10px;
       background: #f8fafc;
       overflow-x: auto;
@@ -425,7 +512,6 @@
       background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
       border-radius: 6px 6px 0 0;
       min-height: 4px;
-      transition: height 0.3s ease;
     }
 
     .bar-label {
@@ -434,7 +520,6 @@
       font-weight: 600;
     }
 
-    /* Modallar */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -451,7 +536,7 @@
     .modal-box {
       background: #fff;
       border-radius: 14px;
-      max-width: 780px;
+      max-width: 760px;
       width: 100%;
       padding: 24px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
@@ -463,7 +548,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
@@ -487,7 +572,7 @@
       body { background: #fff; }
       .main-wrap { margin: 0; padding: 0; max-width: 100%; }
       .report-sheet { box-shadow: none; border: none; padding: 0; }
-      table { font-size: 0.76rem; }
+      table { font-size: 0.75rem; }
       th, td { padding: 4px 6px; }
       .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .photo-card img { height: 150px; }
@@ -499,7 +584,7 @@
   <header class="app-header">
     <div class="brand">
       <h1>Saha Günlük Faaliyet &amp; Vardiya Raporu</h1>
-      <p>Nakliye, Ekskavatör Motor Saatleri, Rok Delgi Metrajı, Saha Fotoğrafları ve Gün Sonu Raporu</p>
+      <p>Kotu / Makina Gruplu Nakliye, Motor Saatleri, Rok Metrajı, Fotoğraf Arşivi ve Gün Sonu Raporu</p>
     </div>
     <div class="header-controls">
       <div class="date-picker-box">
@@ -547,49 +632,39 @@
     </section>
   </main>
 
-  <!-- TOPLU KAMYON / SEFER / NET KG YAPIŞTIRMA MODALI -->
+  <!-- MAKİNA BAZLI TOPLU KAMYON / SEFER / NET YAPIŞTIRMA MODALI -->
   <div id="bulkModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="bulkModalTitle">Toplu Kamyon, Sefer ve Net Kg Aktarımı</h3>
+        <h3 id="bulkModalTitle">Toplu Kamyon, Sefer ve Net Aktarımı</h3>
         <button class="btn btn-outline btn-sm" onclick="closeBulkModal()">✕ Kapat</button>
       </div>
 
       <div class="help-box">
-        <strong>Nasıl çalışır?</strong> Excel'den kopyaladığın satırları doğrudan aşağıya yapıştır. Her satırda sırasıyla
-        <strong>Araç Kodu</strong>, <strong>Sefer Sayısı</strong> ve <strong>Net Kg/Ton</strong> olmalıdır (sekme, noktalı virgül, virgül veya boşlukla ayrılabilir).
-        Sistem her kamyon koduna kendi satırındaki sefer ve net değeri otomatik eşleştirir.<br />
-        <em>Örnek satırlar:</em><br />
+        Bu makina için Excel'den kopyaladığın satırları aşağıya yapıştır. Her satırda sırasıyla
+        <strong>Araç Kodu</strong>, <strong>Sefer Sayısı</strong> ve <strong>Net (Ton/Kg)</strong> olmalıdır.
+        Makina kodunu tekrar yazmana gerek kalmaz; tüm satırlar doğrudan seçili makinaya eklenir.<br />
+        <em>Örnek:</em><br />
         <code>16 &nbsp; 16 &nbsp; 739.2</code><br />
         <code>47 &nbsp; 14 &nbsp; 645.5</code>
       </div>
 
-      <div class="meta-grid" style="margin-bottom:12px;">
-        <div class="input-group">
-          <label>Varsayılan Kotu (İsteğe bağlı)</label>
-          <input type="text" id="bulkDefaultKotu" placeholder="Örn: 1182" />
-        </div>
-        <div class="input-group">
-          <label>Varsayılan Makina (İsteğe bağlı)</label>
-          <input type="text" id="bulkDefaultMachine" placeholder="Örn: 690-7" />
-        </div>
-        <div class="input-group">
-          <label>Mevcut Kayıtlarla Ne Yapılsın?</label>
-          <select id="bulkMode">
-            <option value="append">Mevcut satırların altına ekle</option>
-            <option value="replace">Mevcut nakliye satırlarını silip bunlarla değiştir</option>
-          </select>
-        </div>
+      <div class="input-group" style="margin-bottom:12px;">
+        <label>Mevcut Kamyon Satırlarıyla Ne Yapılsın?</label>
+        <select id="bulkMode">
+          <option value="append">Bu makinanın mevcut kamyonlarının altına ekle</option>
+          <option value="replace">Bu makinanın mevcut kamyonlarını silip bunlarla değiştir</option>
+        </select>
       </div>
 
       <div class="input-group" style="margin-bottom:14px;">
-        <label>Yapıştırılacak Satırlar (Araç Kodu | Sefer Sayısı | Net Kg)</label>
+        <label>Yapıştırılacak Satırlar (Araç Kodu | Sefer Sayısı | Net)</label>
         <textarea id="bulkTextarea" rows="10" placeholder="16&#9;16&#9;739.2&#10;47&#9;14&#9;645.5&#10;42&#9;16&#9;736"></textarea>
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn btn-outline" onclick="closeBulkModal()">İptal</button>
-        <button class="btn btn-primary" onclick="applyBulkHaulage()">✓ Otomatik Eşleştir ve Tabloya Aktar</button>
+        <button class="btn btn-primary" onclick="applyBulkTrucks()">✓ Otomatik Eşleştir ve Makinaya Aktar</button>
       </div>
     </div>
   </div>
@@ -606,10 +681,9 @@
   </div>
 
   <script>
-    const DB_KEY = "maden_vardiya_paneli_v2";
+    const DB_KEY = "maden_vardiya_paneli_v3";
     const dateInput = document.getElementById("activeDate");
-    let currentBulkShiftKey = "gunduz";
-    let currentBulkShiftTitle = "☀️ Gündüz Vardiyası";
+    let bulkCtx = { shiftKey: "gunduz", title: "", kotIdx: 0, machIdx: 0 };
 
     function getTodayISO() {
       const d = new Date();
@@ -629,8 +703,8 @@
     function writeDB(db) {
       try {
         localStorage.setItem(DB_KEY, JSON.stringify(db));
-      } catch (err) {
-        alert("Tarayıcı depolama alanı doldu! Eski gereksiz fotoğraflardan birkaçını silerek yer açabilirsiniz.");
+      } catch {
+        alert("Tarayıcı depolama alanı doldu! Eski fotoğraflardan birkaçını silerek yer açabilirsiniz.");
       }
     }
 
@@ -638,7 +712,7 @@
       return {
         supervisor: "",
         shiftNotes: "",
-        haulage: [],
+        kotGroups: [], // [{ kot: "1180", machines: [{ name: "690-7", trucks: [{ code: "", trips: "", tonnage: "" }] }] }]
         machines: [],
         drills: [],
         photos: []
@@ -654,8 +728,12 @@
         };
         writeDB(db);
       }
-      if (!db[dateStr].gunduz.photos) db[dateStr].gunduz.photos = [];
-      if (!db[dateStr].gece.photos) db[dateStr].gece.photos = [];
+      ["gunduz", "gece"].forEach(k => {
+        if (!db[dateStr][k].kotGroups) db[dateStr][k].kotGroups = [];
+        if (!db[dateStr][k].machines) db[dateStr][k].machines = [];
+        if (!db[dateStr][k].drills) db[dateStr][k].drills = [];
+        if (!db[dateStr][k].photos) db[dateStr][k].photos = [];
+      });
       return db[dateStr];
     }
 
@@ -705,7 +783,69 @@
       document.getElementById("lightboxModal").classList.remove("open");
     }
 
-    // Görseli localStorage dostu boyuta sıkıştır (max 1000px genişlik, JPEG %75)
+    function openBulkModal(shiftKey, title, kotIdx, machIdx) {
+      const shift = getDayRecord(dateInput.value)[shiftKey];
+      const mName = shift.kotGroups[kotIdx]?.machines[machIdx]?.name || "Makina";
+      const kName = shift.kotGroups[kotIdx]?.kot || "";
+      bulkCtx = { shiftKey, title, kotIdx, machIdx };
+      document.getElementById("bulkModalTitle").textContent = `Toplu Kamyon Aktarımı — ${kName ? kName + " Kotu / " : ""}${mName}`;
+      document.getElementById("bulkTextarea").value = "";
+      document.getElementById("bulkModal").classList.add("open");
+      document.getElementById("bulkTextarea").focus();
+    }
+
+    function closeBulkModal() {
+      document.getElementById("bulkModal").classList.remove("open");
+    }
+
+    function parseNumTR(val) {
+      if (val === undefined || val === null) return "";
+      const cleaned = String(val).trim().replace(/\s+/g, "").replace(",", ".");
+      if (cleaned === "") return "";
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? "" : num;
+    }
+
+    function applyBulkTrucks() {
+      const raw = document.getElementById("bulkTextarea").value || "";
+      const mode = document.getElementById("bulkMode").value;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      if (lines.length === 0) {
+        alert("Lütfen önce en az bir satır kamyon verisi yapıştırın.");
+        return;
+      }
+
+      const newTrucks = lines.map(line => {
+        let parts = line.split(/\t|;|\s{2,}/).map(p => p.trim()).filter(Boolean);
+        if (parts.length === 1) {
+          parts = line.split(/[\s,]+/).map(p => p.trim()).filter(Boolean);
+        }
+        const code = parts[0] || "";
+        const trips = parts[1] !== undefined ? parseNumTR(parts[1]) : 0;
+        const tonnage = parts[2] !== undefined ? parseNumTR(parts[2]) : 0;
+        return {
+          code,
+          trips: trips === "" ? 0 : trips,
+          tonnage: tonnage === "" ? 0 : tonnage
+        };
+      });
+
+      const cur = getDayRecord(dateInput.value)[bulkCtx.shiftKey];
+      const targetMachine = cur.kotGroups[bulkCtx.kotIdx]?.machines[bulkCtx.machIdx];
+      if (targetMachine) {
+        if (mode === "replace") {
+          targetMachine.trucks = newTrucks;
+        } else {
+          targetMachine.trucks = [...(targetMachine.trucks || []), ...newTrucks];
+        }
+        saveShiftRecord(dateInput.value, bulkCtx.shiftKey, cur);
+      }
+
+      closeBulkModal();
+      renderShiftEditor(bulkCtx.shiftKey, bulkCtx.title);
+    }
+
     function compressImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -738,17 +878,15 @@
       const fileInput = document.getElementById(`photoFiles_${shiftKey}`);
       const exInput = document.getElementById(`photoEx_${shiftKey}`);
       const regionInput = document.getElementById(`photoRegion_${shiftKey}`);
-
       const files = Array.from(fileInput.files || []);
       if (files.length === 0) {
         alert("Lütfen yüklemek için en az bir fotoğraf seçin.");
         return;
       }
 
-      const exCode = (exInput.value || "").trim();
+      const exCode = (exInput.value || "").trim() || "Genel Saha";
       const regionNote = (regionInput.value || "").trim();
       const cur = getDayRecord(dateInput.value)[shiftKey];
-      if (!cur.photos) cur.photos = [];
 
       for (const file of files) {
         try {
@@ -756,7 +894,7 @@
           cur.photos.push({
             id: Date.now() + Math.random(),
             dataUrl,
-            excavator: exCode || "Genel Saha",
+            excavator: exCode,
             region: regionNote || file.name,
             uploadedAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
           });
@@ -769,83 +907,19 @@
       renderShiftEditor(shiftKey, title);
     }
 
-    function openBulkModal(shiftKey, title) {
-      currentBulkShiftKey = shiftKey;
-      currentBulkShiftTitle = title;
-      document.getElementById("bulkModalTitle").textContent = `${title} — Toplu Kamyon / Sefer / Net Kg Aktarımı`;
-      document.getElementById("bulkTextarea").value = "";
-      document.getElementById("bulkModal").classList.add("open");
-      document.getElementById("bulkTextarea").focus();
-    }
-
-    function closeBulkModal() {
-      document.getElementById("bulkModal").classList.remove("open");
-    }
-
-    function parseNumTR(val) {
-      if (val === undefined || val === null) return "";
-      const cleaned = String(val).trim().replace(/\s+/g, "").replace(",", ".");
-      if (cleaned === "") return "";
-      const num = parseFloat(cleaned);
-      return isNaN(num) ? "" : num;
-    }
-
-    function applyBulkHaulage() {
-      const raw = document.getElementById("bulkTextarea").value || "";
-      const defKotu = document.getElementById("bulkDefaultKotu").value.trim();
-      const defMachine = document.getElementById("bulkDefaultMachine").value.trim();
-      const mode = document.getElementById("bulkMode").value;
-
-      const lines = raw
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(l => l.length > 0);
-
-      if (lines.length === 0) {
-        alert("Lütfen önce en az bir satır kamyon verisi yapıştırın.");
-        return;
-      }
-
-      const parsedRows = lines.map(line => {
-        let parts = line.split(/\t|;|\s{2,}/).map(p => p.trim()).filter(Boolean);
-        if (parts.length === 1) {
-          parts = line.split(/[\s,]+/).map(p => p.trim()).filter(Boolean);
-        }
-
-        const truckCode = parts[0] || "";
-        const trips = parts[1] !== undefined ? parseNumTR(parts[1]) : 0;
-        const tonnage = parts[2] !== undefined ? parseNumTR(parts[2]) : 0;
-
-        return {
-          kotu: defKotu,
-          machine: defMachine,
-          truckCode,
-          trips: trips === "" ? 0 : trips,
-          tonnage: tonnage === "" ? 0 : tonnage
-        };
-      });
-
-      const cur = getDayRecord(dateInput.value)[currentBulkShiftKey];
-      if (mode === "replace") {
-        cur.haulage = parsedRows;
-      } else {
-        cur.haulage = [...(cur.haulage || []), ...parsedRows];
-      }
-
-      saveShiftRecord(dateInput.value, currentBulkShiftKey, cur);
-      closeBulkModal();
-      renderShiftEditor(currentBulkShiftKey, currentBulkShiftTitle);
-    }
-
     function calcShiftStats(shift) {
       let totalTrips = 0;
       let totalTonnage = 0;
       const truckSet = new Set();
 
-      (shift.haulage || []).forEach(r => {
-        totalTrips += parseFloat(r.trips) || 0;
-        totalTonnage += parseFloat(r.tonnage) || 0;
-        if (r.truckCode && r.truckCode.trim()) truckSet.add(r.truckCode.trim());
+      (shift.kotGroups || []).forEach(kg => {
+        (kg.machines || []).forEach(m => {
+          (m.trucks || []).forEach(t => {
+            totalTrips += parseFloat(t.trips) || 0;
+            totalTonnage += parseFloat(t.tonnage) || 0;
+            if (t.code && t.code.trim()) truckSet.add(t.code.trim());
+          });
+        });
       });
 
       let machineHours = 0;
@@ -885,6 +959,72 @@
       const d = dateInput.value;
       const shift = getDayRecord(d)[shiftKey];
       const stats = calcShiftStats(shift);
+
+      const kotGroupsHtml = (shift.kotGroups || []).length
+        ? shift.kotGroups.map((kg, kIdx) => {
+            const machinesHtml = (kg.machines || []).map((m, mIdx) => {
+              const mTrips = (m.trucks || []).reduce((s, t) => s + (parseFloat(t.trips) || 0), 0);
+              const mTon = (m.trucks || []).reduce((s, t) => s + (parseFloat(t.tonnage) || 0), 0);
+
+              const truckRowsHtml = (m.trucks || []).map((t, tIdx) => `
+                <tr>
+                  <td><input type="text" placeholder="Örn: 16" value="${esc(t.code)}" data-k="${kIdx}" data-m="${mIdx}" data-t="${tIdx}" data-f="code" /></td>
+                  <td><input type="number" step="1" placeholder="16" value="${esc(t.trips)}" data-k="${kIdx}" data-m="${mIdx}" data-t="${tIdx}" data-f="trips" /></td>
+                  <td><input type="number" step="0.01" placeholder="739.2" value="${esc(t.tonnage)}" data-k="${kIdx}" data-m="${mIdx}" data-t="${tIdx}" data-f="tonnage" /></td>
+                  <td style="width:65px;"><button class="btn btn-danger btn-sm" data-del-t="${kIdx}_${mIdx}_${tIdx}">Sil</button></td>
+                </tr>
+              `).join("");
+
+              return `
+                <div class="machine-block">
+                  <div class="machine-top">
+                    <div class="machine-name-box">
+                      <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">Makina:</span>
+                      <input type="text" placeholder="Örn: 690-7 veya 890-2" value="${esc(m.name)}" data-k="${kIdx}" data-m="${mIdx}" data-f="mname" />
+                      <span class="mini-summary">${(m.trucks || []).length} Kamyon • ${fmtNum(mTrips)} Tur • ${fmtNum(mTon)} Net</span>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button class="btn btn-dark btn-sm" data-bulk-m="${kIdx}_${mIdx}">📋 Toplu Yapıştır</button>
+                      <button class="btn btn-outline btn-sm" data-add-t="${kIdx}_${mIdx}">+ Kamyon Satırı</button>
+                      <button class="btn btn-danger btn-sm" data-del-m="${kIdx}_${mIdx}">Makinayı Sil</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Araç Kodu</th>
+                          <th style="width:140px;">Tur Sayısı</th>
+                          <th style="width:160px;">Net (Ton / Kg)</th>
+                          <th style="width:65px;">İşlem</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${truckRowsHtml || `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Bu makinaya henüz kamyon eklenmedi.</td></tr>`}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              `;
+            }).join("");
+
+            return `
+              <div class="kot-group">
+                <div class="kot-header">
+                  <div class="kot-title-input">
+                    <label>Kotu:</label>
+                    <input type="text" placeholder="Örn: 1180" value="${esc(kg.kot)}" data-k="${kIdx}" data-f="kot" />
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" data-add-m="${kIdx}">+ Bu Kota Makina Ekle</button>
+                    <button class="btn btn-danger btn-sm" data-del-k="${kIdx}">Kotu Sil</button>
+                  </div>
+                </div>
+                ${machinesHtml || `<div style="color:var(--muted); font-size:0.84rem;">Bu kota henüz makina eklenmedi. "+ Bu Kota Makina Ekle" butonuna basın.</div>`}
+              </div>
+            `;
+          }).join("")
+        : `<div style="color:var(--muted); font-size:0.86rem; padding:10px 0;">Henüz Kotu bloğu eklenmedi. Sağ üstteki <strong>+ Kotu Bloğu Ekle</strong> butonuyla başlayabilirsin.</div>`;
 
       container.innerHTML = `
         <div class="kpi-grid">
@@ -926,35 +1066,23 @@
           </div>
         </div>
 
+        <!-- 1. SADE KOT -> MAKİNA -> KAMYON LİSTESİ -->
         <div class="section-card">
           <div class="section-head">
-            <h3>1. Kotu / Makina / Araç Kodu &amp; Tur-Tonaj Çizelgesi</h3>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-dark btn-sm" id="bulkHaul_${shiftKey}">📋 Toplu Yapıştır (Kod / Sefer / Net)</button>
-              <button class="btn btn-primary btn-sm" id="addHaul_${shiftKey}">+ Tek Satır Ekle</button>
+            <div>
+              <h3>1. Kotu / Makina / Çalışan Kamyonlar (Tur &amp; Net)</h3>
+              <div style="font-size:0.82rem; color:var(--muted);">Kotu ve makinayı bir kez yazın; altında çalışan kamyonları ve sefer/net değerlerini alt alta ekleyin.</div>
             </div>
+            <button class="btn btn-primary btn-sm" id="addKot_${shiftKey}">+ Kotu Bloğu Ekle</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:110px;">Kotu</th>
-                  <th style="width:150px;">Makina</th>
-                  <th style="width:120px;">Araç Kodu</th>
-                  <th style="width:110px;">Tur Sayısı</th>
-                  <th style="width:130px;">Net (Ton / Kg)</th>
-                  <th style="width:70px;">İşlem</th>
-                </tr>
-              </thead>
-              <tbody id="haulBody_${shiftKey}"></tbody>
-            </table>
-          </div>
+          ${kotGroupsHtml}
         </div>
 
+        <!-- 2. EKSKAVATÖR & İŞ MAKİNELERİ MOTOR SAATİ -->
         <div class="section-card">
           <div class="section-head">
             <h3>2. Ekskavatör ve İş Makineleri Motor Saati &amp; Duruş/Arıza Durumu</h3>
-            <button class="btn btn-primary btn-sm" id="addMach_${shiftKey}">+ Makine Ekle</button>
+            <button class="btn btn-primary btn-sm" id="addMach_${shiftKey}">+ Makine Satırı Ekle</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -965,7 +1093,6 @@
                   <th style="width:125px;">Motor S. Bitiş</th>
                   <th style="width:110px;">Çalışma Saati</th>
                   <th style="width:115px;">Tonaj</th>
-                  <th style="width:105px;">Çalışan Kamyon</th>
                   <th style="width:105px;">Akaryakıt (Lt)</th>
                   <th>Duruş / Arıza Bilgisi &amp; Not</th>
                   <th style="width:65px;">İşlem</th>
@@ -976,6 +1103,7 @@
           </div>
         </div>
 
+        <!-- 3. ROK DELİCİLER -->
         <div class="section-card">
           <div class="section-head">
             <h3>3. Rok (Delici) Metraj ve Motor Saati Çizelgesi</h3>
@@ -1002,7 +1130,7 @@
           </div>
         </div>
 
-        <!-- 4. BÖLÜM: EKSKAVATÖR ÇALIŞMA BÖLGESİ FOTOĞRAFLARI -->
+        <!-- 4. SAHA FOTOĞRAFLARI -->
         <div class="section-card">
           <div class="section-head">
             <h3>4. Ekskavatör Çalışma Bölgesi Fotoğrafları (Gün Sonu Belgeye &amp; Arşive Eklenir)</h3>
@@ -1014,21 +1142,21 @@
             </div>
             <div class="input-group">
               <label>Çalışılan Bölge / Kotu / Açıklama</label>
-              <input type="text" id="photoRegion_${shiftKey}" placeholder="Örn: 1182 Kotu Cevher Aynası" />
+              <input type="text" id="photoRegion_${shiftKey}" placeholder="Örn: 1180 Kotu Cevher Aynası" />
             </div>
             <div class="input-group">
-              <label>Fotoğraf Seç (Çoklu seçim yapılabilir)</label>
+              <label>Fotoğraf Seç</label>
               <input type="file" id="photoFiles_${shiftKey}" accept="image/*" multiple />
             </div>
             <div>
               <button class="btn btn-primary" id="uploadPhotoBtn_${shiftKey}">📸 Fotoğrafları Yükle</button>
             </div>
           </div>
-
           <div id="photoList_${shiftKey}" class="photo-grid"></div>
         </div>
       `;
 
+      // Amir & not
       document.getElementById(`sup_${shiftKey}`).addEventListener("input", e => {
         const cur = getDayRecord(dateInput.value)[shiftKey];
         cur.supervisor = e.target.value;
@@ -1041,13 +1169,106 @@
         saveShiftRecord(dateInput.value, shiftKey, cur);
       });
 
-      document.getElementById(`bulkHaul_${shiftKey}`).onclick = () => openBulkModal(shiftKey, title);
-      document.getElementById(`uploadPhotoBtn_${shiftKey}`).onclick = () => handlePhotoUpload(shiftKey, title);
+      // Kotu ekleme
+      document.getElementById(`addKot_${shiftKey}`).onclick = () => {
+        const cur = getDayRecord(dateInput.value)[shiftKey];
+        cur.kotGroups.push({
+          kot: "",
+          machines: [{ name: "", trucks: [{ code: "", trips: "", tonnage: "" }] }]
+        });
+        saveShiftRecord(dateInput.value, shiftKey, cur);
+        renderShiftEditor(shiftKey, title);
+      };
 
-      // Fotoğraf kartları
+      // Kotu silme
+      container.querySelectorAll("[data-del-k]").forEach(btn => {
+        btn.onclick = () => {
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          cur.kotGroups.splice(Number(btn.dataset.delK), 1);
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        };
+      });
+
+      // Kota makina ekleme
+      container.querySelectorAll("[data-add-m]").forEach(btn => {
+        btn.onclick = () => {
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          cur.kotGroups[Number(btn.dataset.addM)].machines.push({
+            name: "",
+            trucks: [{ code: "", trips: "", tonnage: "" }]
+          });
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        };
+      });
+
+      // Makina silme
+      container.querySelectorAll("[data-del-m]").forEach(btn => {
+        btn.onclick = () => {
+          const [kIdx, mIdx] = btn.dataset.delM.split("_").map(Number);
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          cur.kotGroups[kIdx].machines.splice(mIdx, 1);
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        };
+      });
+
+      // Makinaya kamyon ekleme
+      container.querySelectorAll("[data-add-t]").forEach(btn => {
+        btn.onclick = () => {
+          const [kIdx, mIdx] = btn.dataset.addT.split("_").map(Number);
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          cur.kotGroups[kIdx].machines[mIdx].trucks.push({ code: "", trips: "", tonnage: "" });
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        };
+      });
+
+      // Kamyon silme
+      container.querySelectorAll("[data-del-t]").forEach(btn => {
+        btn.onclick = () => {
+          const [kIdx, mIdx, tIdx] = btn.dataset.delT.split("_").map(Number);
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          cur.kotGroups[kIdx].machines[mIdx].trucks.splice(tIdx, 1);
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        };
+      });
+
+      // Makinaya toplu yapıştır
+      container.querySelectorAll("[data-bulk-m]").forEach(btn => {
+        btn.onclick = () => {
+          const [kIdx, mIdx] = btn.dataset.bulkM.split("_").map(Number);
+          openBulkModal(shiftKey, title, kIdx, mIdx);
+        };
+      });
+
+      // Kot / Makina / Kamyon alan değişiklikleri
+      container.querySelectorAll("[data-f]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const cur = getDayRecord(dateInput.value)[shiftKey];
+          const f = inp.dataset.f;
+          const kIdx = Number(inp.dataset.k);
+          if (f === "kot") {
+            cur.kotGroups[kIdx].kot = inp.value;
+          } else if (f === "mname") {
+            cur.kotGroups[kIdx].machines[Number(inp.dataset.m)].name = inp.value;
+          } else {
+            const mIdx = Number(inp.dataset.m);
+            const tIdx = Number(inp.dataset.t);
+            cur.kotGroups[kIdx].machines[mIdx].trucks[tIdx][f] = inp.value;
+          }
+          saveShiftRecord(dateInput.value, shiftKey, cur);
+          renderShiftEditor(shiftKey, title);
+        });
+      });
+
+      // Fotoğraf yükleme & silme
+      document.getElementById(`uploadPhotoBtn_${shiftKey}`).onclick = () => handlePhotoUpload(shiftKey, title);
       const photoListEl = document.getElementById(`photoList_${shiftKey}`);
       if (!shift.photos || shift.photos.length === 0) {
-        photoListEl.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.86rem; padding-top:6px;">Bu vardiya için henüz saha fotoğrafı yüklenmedi.</div>`;
+        photoListEl.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:0.86rem;">Bu vardiya için henüz saha fotoğrafı yüklenmedi.</div>`;
       } else {
         shift.photos.forEach((ph, idx) => {
           const card = document.createElement("div");
@@ -1076,53 +1297,23 @@
         };
       });
 
-      // Nakliye satırları
-      const haulBody = document.getElementById(`haulBody_${shiftKey}`);
-      if (shift.haulage.length === 0) {
-        haulBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:14px;">Henüz nakliye kaydı yok. "📋 Toplu Yapıştır" veya "+ Tek Satır Ekle" butonunu kullanabilirsiniz.</td></tr>`;
-      } else {
-        shift.haulage.forEach((row, idx) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><input type="text" placeholder="Örn: 1182" value="${esc(row.kotu)}" data-h="${idx}" data-f="kotu" /></td>
-            <td><input type="text" placeholder="Örn: 690-7" value="${esc(row.machine)}" data-h="${idx}" data-f="machine" /></td>
-            <td><input type="text" placeholder="Örn: 16" value="${esc(row.truckCode)}" data-h="${idx}" data-f="truckCode" /></td>
-            <td><input type="number" step="1" placeholder="16" value="${esc(row.trips)}" data-h="${idx}" data-f="trips" /></td>
-            <td><input type="number" step="0.01" placeholder="739.2" value="${esc(row.tonnage)}" data-h="${idx}" data-f="tonnage" /></td>
-            <td><button class="btn btn-danger btn-sm" data-del-h="${idx}">Sil</button></td>
-          `;
-          haulBody.appendChild(tr);
-        });
-        const totTr = document.createElement("tr");
-        totTr.className = "total-row";
-        totTr.innerHTML = `
-          <td colspan="2">TOPLAM</td>
-          <td>${stats.truckCount} Kamyon</td>
-          <td>${fmtNum(stats.totalTrips)} Tur</td>
-          <td>${fmtNum(stats.totalTonnage)}</td>
-          <td></td>
-        `;
-        haulBody.appendChild(totTr);
-      }
-
-      // Makine satırları
+      // 2. Makine motor saatleri
       const machBody = document.getElementById(`machBody_${shiftKey}`);
       if (shift.machines.length === 0) {
-        machBody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:14px;">Henüz ekskavatör/makine kaydı yok. "+ Makine Ekle" veya üstten "Örnek Makine Listesini Yükle" kullanabilirsiniz.</td></tr>`;
+        machBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:14px;">Henüz motor saati kaydı yok. "+ Makine Satırı Ekle" veya üstten "Örnek Makine Listesini Yükle" kullanabilirsiniz.</td></tr>`;
       } else {
         shift.machines.forEach((m, idx) => {
           const hrs = safeHours(m.startHr, m.endHr);
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td><input type="text" placeholder="690-7" value="${esc(m.name)}" data-m="${idx}" data-f="name" /></td>
-            <td><input type="number" step="0.1" placeholder="12237" value="${esc(m.startHr)}" data-m="${idx}" data-f="startHr" /></td>
-            <td><input type="number" step="0.1" placeholder="12246" value="${esc(m.endHr)}" data-m="${idx}" data-f="endHr" /></td>
+            <td><input type="text" placeholder="690-7" value="${esc(m.name)}" data-m="${idx}" data-mf="name" /></td>
+            <td><input type="number" step="0.1" placeholder="12237" value="${esc(m.startHr)}" data-m="${idx}" data-mf="startHr" /></td>
+            <td><input type="number" step="0.1" placeholder="12246" value="${esc(m.endHr)}" data-m="${idx}" data-mf="endHr" /></td>
             <td><strong>${hrs > 0 ? fmtNum(hrs) + " sa" : "-"}</strong></td>
-            <td><input type="number" step="0.01" placeholder="3839" value="${esc(m.tonnage)}" data-m="${idx}" data-f="tonnage" /></td>
-            <td><input type="number" step="1" placeholder="6" value="${esc(m.trucks)}" data-m="${idx}" data-f="trucks" /></td>
-            <td><input type="number" step="0.1" placeholder="0" value="${esc(m.fuel)}" data-m="${idx}" data-f="fuel" /></td>
-            <td><input type="text" placeholder="ARIZALI / Malzeme aktarımında..." value="${esc(m.note)}" data-m="${idx}" data-f="note" /></td>
-            <td><button class="btn btn-danger btn-sm" data-del-m="${idx}">Sil</button></td>
+            <td><input type="number" step="0.01" placeholder="3839" value="${esc(m.tonnage)}" data-m="${idx}" data-mf="tonnage" /></td>
+            <td><input type="number" step="0.1" placeholder="0" value="${esc(m.fuel)}" data-m="${idx}" data-mf="fuel" /></td>
+            <td><input type="text" placeholder="ARIZALI / Malzeme aktarımında..." value="${esc(m.note)}" data-m="${idx}" data-mf="note" /></td>
+            <td><button class="btn btn-danger btn-sm" data-del-ms="${idx}">Sil</button></td>
           `;
           machBody.appendChild(tr);
         });
@@ -1132,14 +1323,13 @@
           <td colspan="3">MAKİNE TOPLAMI</td>
           <td>${fmtNum(stats.machineHours)} sa</td>
           <td>${fmtNum(stats.machineTonnage)}</td>
-          <td>-</td>
           <td>${fmtNum(stats.machineFuel)} Lt</td>
           <td colspan="2"></td>
         `;
         machBody.appendChild(totTr);
       }
 
-      // Rok satırları
+      // 3. Rok delici
       const drillBody = document.getElementById(`drillBody_${shiftKey}`);
       if (shift.drills.length === 0) {
         drillBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:14px;">Henüz rok kaydı yok. "+ Rok Satırı Ekle" butonuna basın.</td></tr>`;
@@ -1149,16 +1339,16 @@
           const hrs = safeHours(dr.startHr, dr.endHr);
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td><input type="text" placeholder="EPİROC T-40" value="${esc(dr.name)}" data-d="${idx}" data-f="name" /></td>
-            <td><input type="number" step="0.5" placeholder="6" value="${esc(dr.holeDepth)}" data-d="${idx}" data-f="holeDepth" /></td>
-            <td><input type="number" step="1" placeholder="58" value="${esc(dr.holeCount)}" data-d="${idx}" data-f="holeCount" /></td>
+            <td><input type="text" placeholder="EPİROC T-40" value="${esc(dr.name)}" data-d="${idx}" data-df="name" /></td>
+            <td><input type="number" step="0.5" placeholder="6" value="${esc(dr.holeDepth)}" data-d="${idx}" data-df="holeDepth" /></td>
+            <td><input type="number" step="1" placeholder="58" value="${esc(dr.holeCount)}" data-d="${idx}" data-df="holeCount" /></td>
             <td><strong>${met > 0 ? fmtNum(met) + " m" : "-"}</strong></td>
-            <td><input type="number" step="0.1" placeholder="8583" value="${esc(dr.startHr)}" data-d="${idx}" data-f="startHr" /></td>
-            <td><input type="number" step="0.1" placeholder="8591" value="${esc(dr.endHr)}" data-d="${idx}" data-f="endHr" /></td>
+            <td><input type="number" step="0.1" placeholder="8583" value="${esc(dr.startHr)}" data-d="${idx}" data-df="startHr" /></td>
+            <td><input type="number" step="0.1" placeholder="8591" value="${esc(dr.endHr)}" data-d="${idx}" data-df="endHr" /></td>
             <td><strong>${hrs > 0 ? fmtNum(hrs) + " sa" : "-"}</strong></td>
-            <td><input type="number" step="0.1" placeholder="0" value="${esc(dr.fuel)}" data-d="${idx}" data-f="fuel" /></td>
-            <td><input type="text" placeholder="Not / Duruş" value="${esc(dr.note)}" data-d="${idx}" data-f="note" /></td>
-            <td><button class="btn btn-danger btn-sm" data-del-d="${idx}">Sil</button></td>
+            <td><input type="number" step="0.1" placeholder="0" value="${esc(dr.fuel)}" data-d="${idx}" data-df="fuel" /></td>
+            <td><input type="text" placeholder="Not / Duruş" value="${esc(dr.note)}" data-d="${idx}" data-df="note" /></td>
+            <td><button class="btn btn-danger btn-sm" data-del-ds="${idx}">Sil</button></td>
           `;
           drillBody.appendChild(tr);
         });
@@ -1175,23 +1365,9 @@
         drillBody.appendChild(totTr);
       }
 
-      document.getElementById(`addHaul_${shiftKey}`).onclick = () => {
-        const cur = getDayRecord(dateInput.value)[shiftKey];
-        const last = cur.haulage[cur.haulage.length - 1];
-        cur.haulage.push({
-          kotu: last ? last.kotu : "",
-          machine: last ? last.machine : "",
-          truckCode: "",
-          trips: "",
-          tonnage: ""
-        });
-        saveShiftRecord(dateInput.value, shiftKey, cur);
-        renderShiftEditor(shiftKey, title);
-      };
-
       document.getElementById(`addMach_${shiftKey}`).onclick = () => {
         const cur = getDayRecord(dateInput.value)[shiftKey];
-        cur.machines.push({ name: "", startHr: "", endHr: "", tonnage: "", trucks: "", fuel: "", note: "" });
+        cur.machines.push({ name: "", startHr: "", endHr: "", tonnage: "", fuel: "", note: "" });
         saveShiftRecord(dateInput.value, shiftKey, cur);
         renderShiftEditor(shiftKey, title);
       };
@@ -1203,75 +1379,124 @@
         renderShiftEditor(shiftKey, title);
       };
 
-      container.querySelectorAll("[data-h]").forEach(inp => {
+      container.querySelectorAll("[data-mf]").forEach(inp => {
         inp.addEventListener("change", () => {
           const cur = getDayRecord(dateInput.value)[shiftKey];
-          cur.haulage[inp.dataset.h][inp.dataset.f] = inp.value;
+          cur.machines[inp.dataset.m][inp.dataset.mf] = inp.value;
           saveShiftRecord(dateInput.value, shiftKey, cur);
           renderShiftEditor(shiftKey, title);
         });
       });
 
-      container.querySelectorAll("[data-m]").forEach(inp => {
+      container.querySelectorAll("[data-df]").forEach(inp => {
         inp.addEventListener("change", () => {
           const cur = getDayRecord(dateInput.value)[shiftKey];
-          cur.machines[inp.dataset.m][inp.dataset.f] = inp.value;
+          cur.drills[inp.dataset.d][inp.dataset.df] = inp.value;
           saveShiftRecord(dateInput.value, shiftKey, cur);
           renderShiftEditor(shiftKey, title);
         });
       });
 
-      container.querySelectorAll("[data-d]").forEach(inp => {
-        inp.addEventListener("change", () => {
-          const cur = getDayRecord(dateInput.value)[shiftKey];
-          cur.drills[inp.dataset.d][inp.dataset.f] = inp.value;
-          saveShiftRecord(dateInput.value, shiftKey, cur);
-          renderShiftEditor(shiftKey, title);
-        });
-      });
-
-      container.querySelectorAll("[data-del-h]").forEach(btn => {
+      container.querySelectorAll("[data-del-ms]").forEach(btn => {
         btn.onclick = () => {
           const cur = getDayRecord(dateInput.value)[shiftKey];
-          cur.haulage.splice(Number(btn.dataset.delH), 1);
+          cur.machines.splice(Number(btn.dataset.delMs), 1);
           saveShiftRecord(dateInput.value, shiftKey, cur);
           renderShiftEditor(shiftKey, title);
         };
       });
 
-      container.querySelectorAll("[data-del-m]").forEach(btn => {
+      container.querySelectorAll("[data-del-ds]").forEach(btn => {
         btn.onclick = () => {
           const cur = getDayRecord(dateInput.value)[shiftKey];
-          cur.machines.splice(Number(btn.dataset.delM), 1);
-          saveShiftRecord(dateInput.value, shiftKey, cur);
-          renderShiftEditor(shiftKey, title);
-        };
-      });
-
-      container.querySelectorAll("[data-del-d]").forEach(btn => {
-        btn.onclick = () => {
-          const cur = getDayRecord(dateInput.value)[shiftKey];
-          cur.drills.splice(Number(btn.dataset.delD), 1);
+          cur.drills.splice(Number(btn.dataset.delDs), 1);
           saveShiftRecord(dateInput.value, shiftKey, cur);
           renderShiftEditor(shiftKey, title);
         };
       });
     }
 
+    // Excel'deki birleşik Kot + Makina hücreleri gibi rapor tablosu oluşturur
+    function buildMergedHaulageTable(label, kotGroups, st) {
+      if (!kotGroups || kotGroups.length === 0) {
+        return `
+          <table>
+            <thead>
+              <tr>
+                <th>Kotu</th>
+                <th>Makina</th>
+                <th>Araç Kodu</th>
+                <th>Tur Sayısı</th>
+                <th>Net (Ton/Kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" style="text-align:center; color:var(--muted);">Nakliye kaydı girilmedi.</td></tr>
+            </tbody>
+          </table>
+        `;
+      }
+
+      let bodyHtml = "";
+      kotGroups.forEach(kg => {
+        const machines = kg.machines && kg.machines.length ? kg.machines : [{ name: "-", trucks: [] }];
+        // Kotun toplam satır sayısı
+        const kotSpan = machines.reduce((acc, m) => acc + Math.max((m.trucks || []).length, 1), 0);
+        let kotPrinted = false;
+
+        machines.forEach(m => {
+          const trucks = m.trucks && m.trucks.length ? m.trucks : [{ code: "-", trips: 0, tonnage: 0 }];
+          const machSpan = trucks.length;
+
+          trucks.forEach((t, tIdx) => {
+            const kotCell = !kotPrinted
+              ? `<td class="merged-cell" rowspan="${kotSpan}">${esc(kg.kot || "-")}</td>`
+              : "";
+            kotPrinted = true;
+
+            const machCell = tIdx === 0
+              ? `<td class="merged-cell" rowspan="${machSpan}">${esc(m.name || "-")}</td>`
+              : "";
+
+            bodyHtml += `
+              <tr>
+                ${kotCell}
+                ${machCell}
+                <td>${esc(t.code || "-")}</td>
+                <td>${fmtNum(t.trips)}</td>
+                <td>${fmtNum(t.tonnage)}</td>
+              </tr>
+            `;
+          });
+        });
+      });
+
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>Kotu</th>
+              <th>Makina</th>
+              <th>Araç Kodu</th>
+              <th>Tur Sayısı</th>
+              <th>Net (Ton/Kg)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyHtml}
+            <tr class="total-row">
+              <td colspan="2">${label} Nakliye Toplamı</td>
+              <td>${st.truckCount} Kamyon</td>
+              <td>${fmtNum(st.totalTrips)} Tur</td>
+              <td>${fmtNum(st.totalTonnage)}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
     function buildShiftReportSection(label, isNight, shift) {
       const st = calcShiftStats(shift);
-
-      const haulRows = (shift.haulage || []).length
-        ? shift.haulage.map(r => `
-            <tr>
-              <td>${esc(r.kotu || "-")}</td>
-              <td><strong>${esc(r.machine || "-")}</strong></td>
-              <td>${esc(r.truckCode || "-")}</td>
-              <td>${fmtNum(r.trips)}</td>
-              <td>${fmtNum(r.tonnage)}</td>
-            </tr>
-          `).join("")
-        : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Kayıt girilmedi.</td></tr>`;
 
       const machRows = (shift.machines || []).length
         ? shift.machines.map(m => {
@@ -1283,13 +1508,12 @@
                 <td>${esc(m.endHr || "-")}</td>
                 <td><strong>${hrs > 0 ? fmtNum(hrs) + " sa" : "-"}</strong></td>
                 <td>${m.tonnage ? fmtNum(m.tonnage) : "-"}</td>
-                <td>${esc(m.trucks || "-")}</td>
                 <td>${m.fuel ? fmtNum(m.fuel) : "-"}</td>
                 <td>${statusBadge(m.note)}</td>
               </tr>
             `;
           }).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Makine kaydı girilmedi.</td></tr>`;
+        : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Makine kaydı girilmedi.</td></tr>`;
 
       const drillRows = (shift.drills || []).length
         ? shift.drills.map(dr => {
@@ -1326,27 +1550,8 @@
 
         ${shift.shiftNotes ? `<p style="margin:0 0 12px; padding:8px 12px; background:#fffbeb; border:1px solid #fde68a; border-radius:6px; font-size:0.86rem;"><strong>Vardiya / Duruş Notu:</strong> ${esc(shift.shiftNotes)}</p>` : ""}
 
-        <h4 style="margin:12px 0 6px;">A) Kotu &amp; Kamyon Sefer Dökümü</h4>
-        <table>
-          <thead>
-            <tr>
-              <th>Kotu</th>
-              <th>Makina</th>
-              <th>Araç Kodu</th>
-              <th>Tur Sayısı</th>
-              <th>Net (Ton/Kg)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${haulRows}
-            <tr class="total-row">
-              <td colspan="2">${label} Nakliye Toplamı</td>
-              <td>${st.truckCount} Kamyon</td>
-              <td>${fmtNum(st.totalTrips)} Tur</td>
-              <td>${fmtNum(st.totalTonnage)}</td>
-            </tr>
-          </tbody>
-        </table>
+        <h4 style="margin:12px 0 6px;">A) Kotu / Makina / Araç Kodu Dökümü</h4>
+        ${buildMergedHaulageTable(label, shift.kotGroups, st)}
 
         <h4 style="margin:16px 0 6px;">B) Ekskavatör &amp; İş Makineleri Durumu</h4>
         <table>
@@ -1357,7 +1562,6 @@
               <th>Motor S. Bitiş</th>
               <th>Çalışma Saati</th>
               <th>Tonaj</th>
-              <th>Kamyon</th>
               <th>Akaryakıt (Lt)</th>
               <th>Duruş / Arıza Notu</th>
             </tr>
@@ -1368,7 +1572,6 @@
               <td colspan="3">${label} Makine Toplamı</td>
               <td>${fmtNum(st.machineHours)} sa</td>
               <td>${fmtNum(st.machineTonnage)}</td>
-              <td>-</td>
               <td>${fmtNum(st.machineFuel)} Lt</td>
               <td></td>
             </tr>
@@ -1450,7 +1653,6 @@
           `).join("")
         : `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Birleştirilecek makine verisi bulunamadı.</td></tr>`;
 
-      // Gün sonu sayfa altı saha fotoğrafları (Gündüz + Gece birleşik)
       const allDayPhotos = [
         ...(day.gunduz.photos || []).map(p => ({ ...p, shiftName: "Gündüz Vardiyası" })),
         ...(day.gece.photos || []).map(p => ({ ...p, shiftName: "Gece Vardiyası" }))
@@ -1558,10 +1760,8 @@
       if (archiveItems.length === 0) {
         container.innerHTML = `
           <div class="section-card">
-            <div class="section-head">
-              <h2>📸 Ekskavatör Çalışma Bölgeleri Fotoğraf Arşivi</h2>
-            </div>
-            <p style="color:var(--muted);">Henüz arşivlenmiş saha fotoğrafı bulunmuyor. Gündüz veya Gece vardiyası sekmesindeki <strong>4. Ekskavatör Çalışma Bölgesi Fotoğrafları</strong> alanından fotoğraf yüklediğinizde burada tarih sırasıyla toplanacaktır.</p>
+            <div class="section-head"><h2>📸 Ekskavatör Çalışma Bölgeleri Fotoğraf Arşivi</h2></div>
+            <p style="color:var(--muted);">Henüz arşivlenmiş saha fotoğrafı bulunmuyor.</p>
           </div>
         `;
         return;
@@ -1572,7 +1772,7 @@
           <div class="section-head">
             <div>
               <h2>📸 Ekskavatör Çalışma Bölgeleri Fotoğraf Arşivi</h2>
-              <div style="font-size:0.84rem; color:var(--muted);">Toplam ${archiveItems.length} saha fotoğrafı arşivlendi (Büyütmek için fotoğrafa tıklayın)</div>
+              <div style="font-size:0.84rem; color:var(--muted);">Toplam ${archiveItems.length} saha fotoğrafı arşivlendi</div>
             </div>
           </div>
           <div class="photo-grid">
@@ -1598,10 +1798,7 @@
       const currentMonth = dateInput.value.slice(0, 7);
       const dates = Object.keys(db).filter(k => k.startsWith(currentMonth)).sort();
 
-      let monthTonnage = 0;
-      let monthTrips = 0;
-      let monthMeters = 0;
-      let monthFuel = 0;
+      let monthTonnage = 0, monthTrips = 0, monthMeters = 0, monthFuel = 0;
 
       const dailySummaries = dates.map(dt => {
         const g = calcShiftStats(db[dt].gunduz);
@@ -1675,16 +1872,12 @@
         </div>
 
         <div class="section-card">
-          <div class="section-head">
-            <h3>Günlük Üretim / Tonaj Grafiği (${currentMonth})</h3>
-          </div>
+          <div class="section-head"><h3>Günlük Üretim / Tonaj Grafiği (${currentMonth})</h3></div>
           <div class="chart-box">${barsHtml}</div>
         </div>
 
         <div class="section-card">
-          <div class="section-head">
-            <h3>Aylık Genel İcmal Tablosu (${currentMonth})</h3>
-          </div>
+          <div class="section-head"><h3>Aylık Genel İcmal Tablosu (${currentMonth})</h3></div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1730,7 +1923,7 @@
       ["gunduz", "gece"].forEach(k => {
         if (day[k].machines.length === 0) {
           day[k].machines = defaultMachines.map(name => ({
-            name, startHr: "", endHr: "", tonnage: "", trucks: "", fuel: "", note: ""
+            name, startHr: "", endHr: "", tonnage: "", fuel: "", note: ""
           }));
         }
         if (day[k].drills.length === 0) {
@@ -1744,23 +1937,27 @@
       db[d] = day;
       writeDB(db);
       refreshAllViews();
-      alert("Excel tablonuzdaki makine ve rok listesi Gündüz ve Gece vardiyalarına şablon olarak eklendi!");
+      alert("Makine ve rok listesi Gündüz ve Gece vardiyalarına yüklendi!");
     }
 
     function exportDayCSV() {
       const d = dateInput.value;
       const day = getDayRecord(d);
-      const rows = [["Tarih", "Vardiya", "Vardiya Amiri", "Kategori", "Kotu/Detay", "Makine/Rok", "Arac Kodu", "Tur/Adet", "Tonaj/Metraj", "Motor Baslangic", "Motor Bitis", "Calisma Saati", "Yakit", "Durus/Ariza Notu"]];
+      const rows = [["Tarih", "Vardiya", "Vardiya Amiri", "Kategori", "Kotu", "Makina/Rok", "Arac Kodu", "Tur/Adet", "Tonaj/Metraj", "Motor Baslangic", "Motor Bitis", "Calisma Saati", "Yakit", "Durus/Ariza Notu"]];
 
       [["Gündüz", day.gunduz], ["Gece", day.gece]].forEach(([vName, sh]) => {
-        (sh.haulage || []).forEach(h => {
-          rows.push([d, vName, sh.supervisor, "Nakliye", h.kotu, h.machine, h.truckCode, h.trips, h.tonnage, "", "", "", "", sh.shiftNotes]);
+        (sh.kotGroups || []).forEach(kg => {
+          (kg.machines || []).forEach(m => {
+            (m.trucks || []).forEach(t => {
+              rows.push([d, vName, sh.supervisor, "Nakliye", kg.kot, m.name, t.code, t.trips, t.tonnage, "", "", "", "", sh.shiftNotes]);
+            });
+          });
         });
         (sh.machines || []).forEach(m => {
-          rows.push([d, vName, sh.supervisor, "Makine", "", m.name, m.trucks, "", m.tonnage, m.startHr, m.endHr, safeHours(m.startHr, m.endHr), m.fuel, m.note]);
+          rows.push([d, vName, sh.supervisor, "Makine", "", m.name, "", "", m.tonnage, m.startHr, m.endHr, safeHours(m.startHr, m.endHr), m.fuel, m.note]);
         });
         (sh.drills || []).forEach(dr => {
-          rows.push([d, vName, sh.supervisor, "Rok", dr.holeDepth + "m", dr.name, "", dr.holeCount, (parseFloat(dr.holeDepth)||0)*(parseFloat(dr.holeCount)||0), dr.startHr, dr.endHr, safeHours(dr.startHr, dr.endHr), dr.fuel, dr.note]);
+          rows.push([d, vName, sh.supervisor, "Rok", "", dr.name, "", dr.holeCount, (parseFloat(dr.holeDepth)||0)*(parseFloat(dr.holeCount)||0), dr.startHr, dr.endHr, safeHours(dr.startHr, dr.endHr), dr.fuel, dr.note]);
         });
       });
 
@@ -1776,7 +1973,7 @@
 
     function clearCurrentDay() {
       const d = dateInput.value;
-      if (!confirm(`${d} tarihine ait tüm Gündüz ve Gece kayıtları (fotoğraflar dahil) silinsin mi?`)) return;
+      if (!confirm(`${d} tarihine ait tüm Gündüz ve Gece kayıtları silinsin mi?`)) return;
       const db = readDB();
       delete db[d];
       writeDB(db);
@@ -1805,7 +2002,6 @@
     });
 
     dateInput.addEventListener("change", refreshAllViews);
-
     refreshAllViews();
   </script>
 </body>
