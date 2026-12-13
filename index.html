@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Günlük Vardiya Raporu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Günlük Vardiya Raporu</h1>
+      <p class="subtitle">Gündüz &amp; Gece Vardiyası Girişi ve Tek Sayfa Günlük Özet</p>
+    </div>
+    <div class="date-box">
+      <label for="reportDate">Rapor Tarihi:</label>
+      <input type="date" id="reportDate" />
+    </div>
+  </header>
+
+  <nav class="tabs no-print">
+    <button class="tab-btn active" data-tab="gunduz">Gündüz Vardiyası</button>
+    <button class="tab-btn" data-tab="gece">Gece Vardiyası</button>
+    <button class="tab-btn" data-tab="ozet">Tek Sayfa Günlük Rapor</button>
+  </nav>
+
+  <main class="container">
+    <!-- GÜNDÜZ VARDİYASI -->
+    <section id="tab-gunduz" class="tab-panel active"></section>
+
+    <!-- GECE VARDİYASI -->
+    <section id="tab-gece" class="tab-panel"></section>
+
+    <!-- TEK SAYFA GÜNLÜK RAPOR -->
+    <section id="tab-ozet" class="tab-panel">
+      <div class="summary-actions no-print">
+        <button id="refreshSummaryBtn" class="btn primary">Raporu Güncelle</button>
+        <button id="printBtn" class="btn secondary">Yazdır / PDF Kaydet</button>
+        <button id="copyTextBtn" class="btn secondary">Metin Olarak Kopyala</button>
+        <button id="clearDayBtn" class="btn danger">Seçili Günü Temizle</button>
+      </div>
+      <div id="singlePageReport" class="single-report"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
