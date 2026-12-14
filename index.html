@@ -570,10 +570,20 @@
       margin-bottom: 12px;
     }
 
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+    }
+
     #singleShiftPrintArea { display: none; }
 
     @media print {
-      .no-print, .nav-bar, .app-header, .modal-backdrop {
+      .no-print, .nav-bar, .app-header, .modal-backdrop, .error-banner {
         display: none !important;
       }
       body {
@@ -629,6 +639,7 @@
   </nav>
 
   <main class="main-wrap">
+    <div id="runtimeErrorBox" class="error-banner" style="display:none;"></div>
     <section id="view-gunduz" class="panel-view active"></section>
     <section id="view-gece" class="panel-view"></section>
 
@@ -706,6 +717,14 @@
   </div>
 
   <script>
+    window.onerror = function (msg, url, line) {
+      const box = document.getElementById("runtimeErrorBox");
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "Sayfa Hatası (Satır " + line + "): " + msg;
+      }
+    };
+
     const DB_KEY = "maden_vardiya_paneli_v3";
     const dateInput = document.getElementById("activeDate");
     let bulkCtx = { shiftKey: "gunduz", title: "", kotIdx: 0, machIdx: 0 };
@@ -793,8 +812,9 @@
     function statusBadge(note) {
       const t = (note || "").trim();
       if (!t) return '<span class="status-pill status-ok">Çalışıyor</span>';
-      const upper = t.toUpperCase();
-      if (upper.indexOf("ARIZA") !== -1) return '<span class="status-pill status-err">' + esc(t) + '</span>';
+      if (t.toUpperCase().indexOf("ARIZA") !== -1) {
+        return '<span class="status-pill status-err">' + esc(t) + '</span>';
+      }
       return '<span class="status-pill status-warn">' + esc(t) + '</span>';
     }
 
@@ -912,113 +932,3 @@
             let h = img.height;
             if (w > maxW) {
               h = Math.round((h * maxW) / w);
-              w = maxW;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", 0.75));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handlePhotoUpload(shiftKey, title) {
-      const fileInput = document.getElementById("photoFiles_" + shiftKey);
-      const exInput = document.getElementById("photoEx_" + shiftKey);
-      const regionInput = document.getElementById("photoRegion_" + shiftKey);
-      const files = Array.from(fileInput.files || []);
-      if (files.length === 0) {
-        alert("Lütfen yüklemek için en az bir fotoğraf seçin.");
-        return;
-      }
-
-      const exCode = (exInput.value || "").trim() || "Genel Saha";
-      const regionNote = (regionInput.value || "").trim();
-      const cur = getDayRecord(dateInput.value)[shiftKey];
-
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        try {
-          const dataUrl = await compressImageFile(file);
-          cur.photos.push({
-            id: Date.now() + Math.random(),
-            dataUrl: dataUrl,
-            excavator: exCode,
-            region: regionNote || file.name,
-            uploadedAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-          });
-        } catch (e) {
-          alert(file.name + " yüklenirken hata oluştu.");
-        }
-      }
-
-      saveShiftRecord(dateInput.value, shiftKey, cur);
-      renderShiftEditor(shiftKey, title);
-    }
-
-    function calcShiftStats(shift) {
-      let totalTrips = 0;
-      let totalTonnage = 0;
-      const truckSet = new Set();
-
-      (shift.kotGroups || []).forEach(function (kg) {
-        (kg.machines || []).forEach(function (m) {
-          (m.trucks || []).forEach(function (t) {
-            totalTrips += parseFloat(t.trips) || 0;
-            totalTonnage += parseFloat(t.tonnage) || 0;
-            if (t.code && t.code.trim()) truckSet.add(t.code.trim());
-          });
-        });
-      });
-
-      let machineHours = 0;
-      let machineFuel = 0;
-      let machineTonnage = 0;
-      (shift.machines || []).forEach(function (m) {
-        machineHours += safeHours(m.startHr, m.endHr);
-        machineFuel += parseFloat(m.fuel) || 0;
-        machineTonnage += getEffectiveMachineTonnage(shift, m).value;
-      });
-
-      let drillMeters = 0;
-      let drillHours = 0;
-      let drillFuel = 0;
-      (shift.drills || []).forEach(function (d) {
-        drillMeters += (parseFloat(d.holeDepth) || 0) * (parseFloat(d.holeCount) || 0);
-        drillHours += safeHours(d.startHr, d.endHr);
-        drillFuel += parseFloat(d.fuel) || 0;
-      });
-
-      return {
-        truckCount: truckSet.size,
-        totalTrips: totalTrips,
-        totalTonnage: +totalTonnage.toFixed(2),
-        machineTonnage: +machineTonnage.toFixed(2),
-        machineHours: +machineHours.toFixed(2),
-        machineFuel: +machineFuel.toFixed(2),
-        drillMeters: +drillMeters.toFixed(2),
-        drillHours: +drillHours.toFixed(2),
-        drillFuel: +drillFuel.toFixed(2),
-        photoCount: (shift.photos || []).length
-      };
-    }
-
-    function printSingleShift(shiftKey) {
-      const d = dateInput.value;
-      const day = getDayRecord(d);
-      const isNight = shiftKey === "gece";
-      const shift = day[shiftKey];
-      const label = isNight ? "🌙 GECE VARDİYASI" : "☀️ GÜNDÜZ VARDİYASI";
-      const st = calcShiftStats(shift);
-
-      const photosHtml = (shift.photos || []).length
-        ? '<div class="report-photos-box"><h3 style="margin:0 0 8px; font-size:1.05rem;">📸 VARDİYA SAHA FOTOĞRAFLARI (' + shift.photos.length + ' Adet)</h3><div class="photo-grid">' +
-          shift.photos.map(function (ph) {
-            return '<div class="photo-card"><img src="' + ph.dataUrl + '" alt="' + esc(ph
