@@ -99,7 +99,7 @@
       border-bottom: 1px solid var(--border-light);
       padding: 0 28px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
     }
 
@@ -107,8 +107,8 @@
       background: none;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 14px 18px;
-      font-size: 0.92rem;
+      padding: 14px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -120,7 +120,7 @@
     .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     .main-wrap {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 24px auto;
       padding: 0 24px 48px;
     }
@@ -395,6 +395,60 @@
     .status-warn { background: var(--warning-soft); color: var(--warning); }
     .status-err { background: var(--danger-soft); color: var(--danger); }
 
+    /* Aylık Makine Takvimi Stilleri */
+    .cal-table th, .cal-table td {
+      padding: 4px 5px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+    .cal-table td.cal-mach-name, .cal-table th.cal-mach-name {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 2;
+      min-width: 145px;
+      font-weight: 700;
+      border-right: 2px solid var(--border);
+    }
+    .cal-table th.cal-mach-name {
+      background: #f8fafc;
+    }
+    .cal-cell-btn {
+      width: 28px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+    .cal-cell-btn:hover { transform: scale(1.08); }
+    .cal-A { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .cal-P { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .cal-B { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+    .cal-empty { background: #fff; color: #cbd5e1; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .legend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -648,7 +702,7 @@
   <header class="app-header no-print">
     <div class="brand">
       <h1>Saha Günlük Faaliyet &amp; Vardiya Raporu</h1>
-      <p>Kotu / Makina Gruplu Nakliye, Motor Saatleri, Rok Metrajı, Fotoğraf Arşivi ve Gün Sonu Raporu</p>
+      <p>Kotu / Makina Gruplu Nakliye, Motor Saatleri, Günlük Akaryakıt, Aylık Makine Takvimi ve Gün Sonu Raporu</p>
     </div>
     <div class="header-controls">
       <div class="date-picker-box">
@@ -662,7 +716,9 @@
   <nav class="nav-bar no-print">
     <button class="nav-tab active" data-view="gunduz">☀️ Gündüz Vardiyası</button>
     <button class="nav-tab" data-view="gece">🌙 Gece Vardiyası</button>
-    <button class="nav-tab" data-view="birlesik">📄 Gün Sonu Tek Belge (Gündüz + Gece + Fotoğraflar)</button>
+    <button class="nav-tab" data-view="yakit">⛽ Günlük Akaryakıt</button>
+    <button class="nav-tab" data-view="birlesik">📄 Gün Sonu Tek Belge</button>
+    <button class="nav-tab" data-view="makineler">🚜 Makine Bilgileri (Aylık Takvim)</button>
     <button class="nav-tab" data-view="arsiv">📸 Fotoğraf Arşivi</button>
     <button class="nav-tab" data-view="aylik">📊 Aylık Genel Rapor &amp; Grafik</button>
   </nav>
@@ -671,12 +727,13 @@
     <div id="runtimeErrorBox" class="error-banner" style="display:none;"></div>
     <section id="view-gunduz" class="panel-view active"></section>
     <section id="view-gece" class="panel-view"></section>
+    <section id="view-yakit" class="panel-view"></section>
 
     <section id="view-birlesik" class="panel-view">
       <div class="section-card no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
           <strong>Tek Belge Çıktı &amp; Paylaşım Seçenekleri</strong>
-          <div style="font-size:0.84rem; color:var(--muted);">Gündüz ve Gece vardiyalarını ayrı ayrı gösterir, gün sonu genel toplamını ve sayfa sonunda saha fotoğraflarını sunar.</div>
+          <div style="font-size:0.84rem; color:var(--muted);">Gündüz ve Gece özetlerini (ekskavatör bazında kamyon sayısı ve toplam tonaj ile), günlük tek akaryakıt tablosunu ve saha fotoğraflarını sunar.</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-primary" onclick="renderCombinedReport()">🔄 Raporu Yenile</button>
@@ -686,6 +743,10 @@
         </div>
       </div>
       <div id="combinedReportContainer" class="report-sheet"></div>
+    </section>
+
+    <section id="view-makineler" class="panel-view">
+      <div id="machineCalendarContainer"></div>
     </section>
 
     <section id="view-arsiv" class="panel-view">
@@ -754,7 +815,8 @@
       }
     };
 
-    const DB_KEY = "maden_vardiya_paneli_v3";
+    const DB_KEY = "maden_vardiya_paneli_v4";
+    const CAL_DB_KEY = "maden_makine_takvim_v1";
     const ORDERED_MACHINES = [
       "690-7", "690-8", "890-1", "890-2", "890-3", "890-4", "890-5",
       "380-1", "380-2", "530-3", "530-4", "530-5", "530-6", "490-1", "490-2",
@@ -789,9 +851,53 @@
       }
     }
 
+    function readCalDB() {
+      try {
+        return JSON.parse(localStorage.getItem(CAL_DB_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeCalDB(calDb) {
+      try {
+        localStorage.setItem(CAL_DB_KEY, JSON.stringify(calDb));
+      } catch (e) {
+        alert("Takvim verisi kaydedilirken depolama hatası oluştu.");
+      }
+    }
+
+    function getMonthCalData(ym) {
+      const calDb = readCalDB();
+      if (!calDb[ym]) {
+        calDb[ym] = {
+          machines: ORDERED_MACHINES.slice(),
+          cells: {}
+        };
+        writeCalDB(calDb);
+      }
+      if (!Array.isArray(calDb[ym].machines) || calDb[ym].machines.length === 0) {
+        calDb[ym].machines = ORDERED_MACHINES.slice();
+      }
+      if (!calDb[ym].cells) calDb[ym].cells = {};
+      return calDb[ym];
+    }
+
+    function saveMonthCalData(ym, data) {
+      const calDb = readCalDB();
+      calDb[ym] = data;
+      writeCalDB(calDb);
+    }
+
     function buildOrderedStatusList() {
       return ORDERED_MACHINES.map(function (name) {
         return { name: name, status: "Aktif Çalışıyor", note: "" };
+      });
+    }
+
+    function buildDefaultFuelRows() {
+      return ORDERED_MACHINES.concat(DEFAULT_DRILLS).map(function (name) {
+        return { name: name, liters: "", note: "" };
       });
     }
 
@@ -824,121 +930,33 @@
       if (!db[dateStr]) {
         db[dateStr] = {
           gunduz: createEmptyShift(),
-          gece: createEmptyShift()
+          gece: createEmptyShift(),
+          fuelLogs: buildDefaultFuelRows(),
+          fuelNote: ""
         };
         writeDB(db);
       }
       db[dateStr].gunduz = normalizeShift(db[dateStr].gunduz);
       db[dateStr].gece = normalizeShift(db[dateStr].gece);
+      if (!Array.isArray(db[dateStr].fuelLogs)) {
+        db[dateStr].fuelLogs = buildDefaultFuelRows();
+      }
+      if (db[dateStr].fuelNote === undefined) {
+        db[dateStr].fuelNote = "";
+      }
       return db[dateStr];
     }
 
     function saveShiftRecord(dateStr, shiftKey, shiftObj) {
       const db = readDB();
       if (!db[dateStr]) {
-        db[dateStr] = { gunduz: createEmptyShift(), gece: createEmptyShift() };
+        db[dateStr] = getDayRecord(dateStr);
       }
       db[dateStr][shiftKey] = normalizeShift(shiftObj);
       writeDB(db);
     }
 
-    function safeHours(start, end) {
-      const s = parseFloat(start);
-      const e = parseFloat(end);
-      if (isNaN(s) || isNaN(e) || e < s) return 0;
-      return +(e - s).toFixed(2);
-    }
-
-    function fmtNum(n) {
-      return Number(n || 0).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
-    }
-
-    function esc(str) {
-      return String(str == null ? "" : str)
-        .split("&").join("&amp;")
-        .split("<").join("&lt;")
-        .split(">").join("&gt;")
-        .split('"').join("&quot;");
-    }
-
-    function formatPhotoDetail(ph) {
-      const parts = [];
-      if (ph.excavator) parts.push("Makine: " + ph.excavator);
-      if (ph.kot) parts.push("Kot: " + ph.kot);
-      if (ph.region) parts.push(ph.region);
-      return parts.join(" | ") || "Saha Fotoğrafı";
-    }
-
-    function renderPhotoBadges(ph, extraPrefix) {
-      const exText = ph.excavator || "Genel Saha";
-      const kotText = ph.kot ? "Kot: " + ph.kot : "";
-      const prefixHtml = extraPrefix ? '<span class="kot-tag">' + esc(extraPrefix) + '</span>' : "";
-      const kotHtml = kotText ? '<span class="kot-tag">' + esc(kotText) + '</span>' : "";
-      return '<div class="photo-badges">' + prefixHtml + '<span class="photo-tag">🚜 ' + esc(exText) + '</span>' + kotHtml + '</div>';
-    }
-
-    function machineStateBadge(statusText) {
-      const st = (statusText || "Aktif Çalışıyor").trim();
-      if (st.toUpperCase().indexOf("ARIZA") !== -1) {
-        return '<span class="status-pill status-err">' + esc(st) + '</span>';
-      }
-      if (st.toUpperCase().indexOf("BEKLE") !== -1 || st.toUpperCase().indexOf("DURU") !== -1) {
-        return '<span class="status-pill status-warn">' + esc(st) + '</span>';
-      }
-      return '<span class="status-pill status-ok">' + esc(st) + '</span>';
-    }
-
-    function statusBadge(note) {
-      const t = (note || "").trim();
-      if (!t) return '<span class="status-pill status-ok">Çalışıyor</span>';
-      if (t.toUpperCase().indexOf("ARIZA") !== -1) {
-        return '<span class="status-pill status-err">' + esc(t) + '</span>';
-      }
-      return '<span class="status-pill status-warn">' + esc(t) + '</span>';
-    }
-
-    function getAutoHaulageTonnage(shift, machineName) {
-      const target = (machineName || "").trim().toUpperCase();
-      if (!target) return 0;
-      let sum = 0;
-
-      (shift.kotGroups || []).forEach(function (kg) {
-        (kg.machines || []).forEach(function (m) {
-          const mLabel = (m.name || "").trim().toUpperCase();
-          if (!mLabel) return;
-          const tokens = mLabel.split(/[\s\/,&+]+/).map(function (x) { return x.trim(); }).filter(Boolean);
-          if (mLabel === target || tokens.indexOf(target) !== -1) {
-            (m.trucks || []).forEach(function (t) {
-              sum += parseFloat(t.tonnage) || 0;
-            });
-          }
-        });
-      });
-
-      return +sum.toFixed(2);
-    }
-
-    function getEffectiveMachineTonnage(shift, m) {
-      const manual = parseFloat(m.tonnage);
-      if (!isNaN(manual) && String(m.tonnage).trim() !== "") {
-        return { value: +manual.toFixed(2), isAuto: false };
-      }
-      const autoVal = getAutoHaulageTonnage(shift, m.name);
-      return { value: autoVal, isAuto: autoVal > 0 };
-    }
-
-    function openLightbox(src, caption) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxCaption").textContent = caption || "Saha Fotoğrafı";
-      document.getElementById("lightboxModal").classList.add("open");
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightboxModal").classList.remove("open");
-    }
-
-    function openBulkModal(shiftKey, title, kotIdx, machIdx) {
-      const shift = getDayRecord(dateInput.value)[shiftKey];
-      const mName = (shift.kotGroups[kotIdx] && shift.kotGroups[kotIdx].machines[machIdx] && shift.kotGroups[kotIdx].machines[machIdx].name) || "Makina";
-      const kName = (shift.kotGroups[kotIdx] && shift.kotGroups[kotIdx].kot) || "";
-      bulkCtx = { shiftKey: shiftKey, title: title, kotIdx: kotIdx, mach
+    function saveDayRecord(dateStr, dayObj) {
+      const db = readDB();
+      db[dateStr] = dayObj;
+      writeDB
